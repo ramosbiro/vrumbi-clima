@@ -4,17 +4,18 @@
 
 **A previsão que você enxerga.** · **[Site](https://ramosbiro.github.io/vrumbi-clima/)** · [English](README.en.md)
 
-> 🚧 **Em preparação (dezembro de 2026).** Ainda não há versão separada para baixar. O clima já funciona dentro do [Vrumbi](https://ramosbiro.github.io/vrumbi/), com esta mesma interface.
+### [⬇️ Baixar para Android](https://github.com/ramosbiro/vrumbi-clima/releases/latest)
+Android 7 ou mais novo, 10 MB, 18 idiomas. Sem anúncios e sem cadastro. Depois de instalado, ele se atualiza sozinho. [Histórico de versões](CHANGELOG.md)
 
-O Vrumbi Clima leva o módulo de clima do Vrumbi para um aplicativo só dele, para quem só quer saber do tempo.
+O Vrumbi Clima é o clima do [Vrumbi](https://ramosbiro.github.io/vrumbi/) num aplicativo só dele, para quem só quer saber do tempo. Os dois usam o mesmo código: o que melhora num, melhora no outro.
 
 <div align="center">
 
-<img src="docs/img/agora.webp" width="19%" alt="Agora" /> <img src="docs/img/horas.webp" width="19%" alt="Hora a hora" /> <img src="docs/img/dias10.webp" width="19%" alt="10 dias" /> <img src="docs/img/lua.webp" width="19%" alt="Fases da Lua" /> <img src="docs/img/chuva.webp" width="19%" alt="Chuva no céu do mapa" />
+<img src="docs/img/agora.webp" width="19%" alt="Agora" /> <img src="docs/img/horas.webp" width="19%" alt="Hora a hora" /> <img src="docs/img/dias10.webp" width="19%" alt="10 dias" /> <img src="docs/img/lua.webp" width="19%" alt="Fases da Lua" /> <img src="docs/img/radar.webp" width="19%" alt="Radar de chuva" />
 
 </div>
 
-## O que já funciona no Vrumbi
+## O que ele faz
 
 | | |
 |---|---|
@@ -23,7 +24,17 @@ O Vrumbi Clima leva o módulo de clima do Vrumbi para um aplicativo só dele, pa
 | ⚠️ **Avisos oficiais** | INMET, Cemaden e outras agências |
 | 📅 **Previsão** | Hora a hora e 10 dias |
 | 🌙 **Sol e Lua** | Nascer, pôr do sol e fases da Lua, calculados no aparelho |
-| 📱 **Widgets** | Na tela inicial |
+| 📱 **Widgets** | Clima, e clima com relógio, na tela inicial |
+| 🔔 **Avisos** | Chuva chegando, alertas graves e resumo da manhã, com o app fechado |
+
+## Privacidade
+Sem anúncios, sem cadastro e sem coleta. A posição do celular fica no aparelho e só é enviada aos serviços que respondem a previsão, os alertas e o nome do lugar; as notícias são buscadas pelo nome da cidade. Dá para usar sem ela, escolhendo uma cidade.
+
+## Fontes
+Previsão: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Radar: [RainViewer](https://www.rainviewer.com/). Mapa: OpenFreeMap, © OpenMapTiles, © OpenStreetMap. Alertas: INMET, Cemaden e agências de outros países.
+
+## Feito com
+JavaScript, Capacitor e Java, com widgets e avisos nativos do Android.
 
 ## O site
 A paisagem da [página](https://ramosbiro.github.io/vrumbi-clima/) é a previsão real das próximas 24 horas: a altura da montanha é a temperatura, o céu acompanha a hora e chove onde vai chover. Dados do [MET Norway](https://www.met.no/) (CC BY 4.0).

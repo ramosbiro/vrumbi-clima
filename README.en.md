@@ -4,9 +4,10 @@
 
 **The forecast you can see.** · **[Website](https://ramosbiro.github.io/vrumbi-clima/?lang=en)** · [Português](README.md)
 
-> 🚧 **In preparation (December 2026).** There is no separate version to download yet. The weather already works inside [Vrumbi](https://ramosbiro.github.io/vrumbi/?lang=en), with this same interface.
+### [⬇️ Download for Android](https://github.com/ramosbiro/vrumbi-clima/releases/latest)
+Android 7 or later, 10 MB, 18 languages. No ads, no sign-up. Once installed, it updates itself.
 
-Vrumbi Clima takes Vrumbi's weather module to an app of its own, for people who only want to know the weather.
+Vrumbi Clima is the weather from [Vrumbi](https://ramosbiro.github.io/vrumbi/?lang=en) in an app of its own, for people who only want to know the weather. Both share the same code.
 
 | | |
 |---|---|

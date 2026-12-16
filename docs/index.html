@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vrumbi Clima: a previsão que você enxerga</title>
-<meta name="description" content="Aplicativo de clima para Android, em preparação: média de vários modelos, radar de chuva, avisos oficiais e widgets. Veja aqui a previsão real das próximas 24 horas desenhada como paisagem.">
+<meta name="description" content="Aplicativo de clima para Android: média de vários modelos, radar de chuva, avisos oficiais e widgets. Veja aqui a previsão real das próximas 24 horas desenhada como paisagem.">
 <meta property="og:title" content="Vrumbi Clima: a previsão que você enxerga">
-<meta property="og:description" content="A previsão real das próximas 24 horas, desenhada como paisagem. Aplicativo em preparação.">
+<meta property="og:description" content="A previsão real das próximas 24 horas, desenhada como paisagem. Baixe para Android.">
 <meta property="og:image" content="https://ramosbiro.github.io/vrumbi-clima/img/capa.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#16395e">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header><a class="marca" href="#inicio"><img src="icone.svg" width="38" height="38" alt=""><span>Vrumbi Clima</span></a><nav><button class="idioma" type="button">EN</button><a class="botao" href="#app" data-en="The app">O aplicativo</a></nav></header>
+<header><a class="marca" href="#inicio"><img src="icone.svg" width="38" height="38" alt=""><span>Vrumbi Clima</span></a><nav><button class="idioma" type="button">EN</button><a class="botao" href="https://github.com/ramosbiro/vrumbi-clima/releases/latest" data-en="Download">Baixar</a></nav></header>
 <main>
   <section id="inicio">
     <canvas id="paisagem" aria-hidden="true"></canvas>
@@ -37,23 +37,24 @@
   <section id="app">
     <div class="duas">
       <div>
-        <p class="estado" data-en="In preparation">Em preparação</p>
+        <p class="estado" data-en="Available for Android">Disponível para Android</p>
         <h2 data-en="From inside Vrumbi to an app of its own">De dentro do Vrumbi para um aplicativo só dele</h2>
-        <p data-en="These screens are real and already work inside Vrumbi, our GPS. Vrumbi Clima brings the same weather, with this same interface, to a separate app, for people who only want to know the weather.">Estas telas são reais e já funcionam dentro do Vrumbi, o nosso GPS. O Vrumbi Clima leva o mesmo clima, com esta mesma interface, para um aplicativo separado, para quem só quer saber do tempo.</p>
-        <div class="acoes"><a class="botao" href="https://ramosbiro.github.io/vrumbi/" data-en="See it in Vrumbi today">Ver no Vrumbi hoje</a><a class="botao sutil" href="https://github.com/ramosbiro/vrumbi-clima" data-en="Follow the project">Acompanhar o projeto</a></div>
+        <p data-en="The same weather found in Vrumbi, our GPS, now in a light app of 10 MB for people who only want to know the weather. It updates itself, has no ads and asks for no sign-up.">O mesmo clima do Vrumbi, o nosso GPS, agora num aplicativo leve, de 10 MB, para quem só quer saber do tempo. Ele se atualiza sozinho, não tem anúncios e não pede cadastro.</p>
+        <div class="acoes"><a class="botao" href="https://github.com/ramosbiro/vrumbi-clima/releases/latest" data-en="Download for Android">Baixar para Android</a><a class="botao sutil" href="https://github.com/ramosbiro/vrumbi-clima" data-en="Project on GitHub">Projeto no GitHub</a></div>
       </div>
-      <div class="fones"><img src="img/agora.webp" width="540" height="1145" alt="Tela do clima agora, com temperatura, umidade, vento e chuva"><img src="img/lua.webp" width="540" height="1145" alt="Fases da Lua com iluminação e próximas datas"></div>
+      <div class="fones"><img src="img/agora.webp" width="540" height="1145" alt="Tela do clima agora, com temperatura, umidade, vento e chuva"><img src="img/radar.webp" width="540" height="1145" alt="Radar com a chuva sobre São Paulo e a linha do tempo"></div>
     </div>
     <div class="telas" role="group" aria-label="Telas" tabindex="0">
       <figure><img src="img/horas.webp" width="540" height="1145" loading="lazy" alt="Previsão de hora em hora com chuva, umidade, vento e pressão"><figcaption data-en="Hour by hour">Hora a hora</figcaption></figure>
       <figure><img src="img/dias10.webp" width="540" height="1145" loading="lazy" alt="Previsão dos próximos 10 dias"><figcaption data-en="10 days">10 dias</figcaption></figure>
-      <figure><img src="img/chuva.webp" width="540" height="1145" loading="lazy" alt="Chuva caindo no céu do mapa 3D"><figcaption data-en="Rain in the map's sky">Chuva no céu do mapa</figcaption></figure>
+      <figure><img src="img/avisos.webp" width="540" height="1145" loading="lazy" alt="Alertas oficiais do INMET e do Cemaden"><figcaption data-en="Official alerts">Alertas oficiais</figcaption></figure>
+      <figure><img src="img/lua.webp" width="540" height="1145" loading="lazy" alt="Fases da Lua com iluminação e próximas datas"><figcaption data-en="Moon phases">Fases da Lua</figcaption></figure>
     </div>
     <dl class="itens">
       <div><dt data-en="Several models, one number">Vários modelos, um número</dt><dd data-en="The temperature is the average of 6 weather models, checked every day against real airport readings.">A temperatura é a média de 6 modelos, conferida todo dia com a medição real de aeroportos.</dd></div>
       <div><dt data-en="Radar and the next 2 hours">Radar e as próximas 2 horas</dt><dd data-en="See where the rain is and whether it will reach you.">Veja onde a chuva está e se ela vai chegar até você.</dd></div>
       <div><dt data-en="Official warnings">Avisos oficiais</dt><dd data-en="Storm, flood and heat alerts from the agencies that issue them, such as INMET and Cemaden.">Alertas de tempestade, enchente e calor de quem os emite, como INMET e Cemaden.</dd></div>
-      <div><dt data-en="A sky like the one outside">O céu como está lá fora</dt><dd data-en="Rain, snow, fog and lightning drop by drop, never repeating.">Chuva, neve, névoa e raio desenhados gota a gota, sem repetir.</dd></div>
+      <div><dt data-en="It tells you first">Avisa antes</dt><dd data-en="Rain about to start, serious alerts and a morning summary, even with the app closed.">Chuva chegando, alertas graves e o resumo da manhã, mesmo com o app fechado.</dd></div>
       <div><dt data-en="On your home screen">Na tela inicial</dt><dd data-en="Widgets to look at without opening anything.">Widgets para olhar sem abrir nada.</dd></div>
       <div><dt data-en="Sun and moon">Sol e lua</dt><dd data-en="Sunrise, sunset and moon phase for your place.">Nascer, pôr do sol e fase da lua no seu lugar.</dd></div>
     </dl>

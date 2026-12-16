@@ -38,7 +38,7 @@ footer{background:var(--tinta);color:#cddbe7;padding:1.6rem clamp(1.2rem,5vw,5re
   .duas,.itens{grid-template-columns:1fr}.itens{gap:1.4rem}#inicio{min-height:660px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.telas{display:grid;max-width:960px;margin-inline:auto;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,34px);margin-top:clamp(48px,7vw,90px)}
+.telas{display:grid;max-width:1120px;margin-inline:auto;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(48px,7vw,90px)}
 .telas figure{margin:0}
 .telas img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid #0d1b2a}
 .telas figcaption{margin-top:12px;font-weight:600}
