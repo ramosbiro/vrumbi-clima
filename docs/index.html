@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vrumbi Clima: a previsão que você enxerga</title>
+<meta name="description" content="Aplicativo de clima para Android, em preparação: média de vários modelos, radar de chuva, avisos oficiais e widgets. Veja aqui a previsão real das próximas 24 horas desenhada como paisagem.">
+<meta property="og:title" content="Vrumbi Clima: a previsão que você enxerga">
+<meta property="og:description" content="A previsão real das próximas 24 horas, desenhada como paisagem. Aplicativo em preparação.">
+<meta property="og:image" content="https://ramosbiro.github.io/vrumbi-clima/img/capa.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16395e">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><a class="marca" href="#inicio"><img src="icone.svg" width="38" height="38" alt=""><span>Vrumbi Clima</span></a><nav><button class="idioma" type="button">EN</button><a class="botao" href="#app" data-en="The app">O aplicativo</a></nav></header>
+<main>
+  <section id="inicio">
+    <canvas id="paisagem" aria-hidden="true"></canvas>
+    <div class="texto">
+      <h1 data-en="The forecast you can see">A previsão que você enxerga</h1>
+      <p data-en="The hills are the temperature of the next 24 hours. The sky changes with each hour, and it rains where it will rain.">As montanhas são a temperatura das próximas 24 horas. O céu muda a cada hora, e chove onde vai chover.</p>
+    </div>
+    <div class="leitura" role="status"><b id="graus">–</b><div><strong id="quando"></strong><span id="como" data-en="Fetching the forecast…">Buscando a previsão…</span></div></div>
+    <input id="hora" type="range" min="0" max="23" step="0.02" value="0" aria-label="Hora">
+    <div class="cidades" role="group" aria-label="Cidades"></div>
+  </section>
+
+  <section id="dias">
+    <h2><span data-en="The next days in">Os próximos dias em</span> <span id="nomeCidade"></span></h2>
+    <ol class="faixas"></ol>
+    <p class="fonte"><span data-en="Real forecast, from the Norwegian Meteorological Institute (MET Norway, CC BY 4.0).">Previsão real, do Instituto Meteorológico da Noruega (MET Norway, CC BY 4.0).</span> <span id="atualizada"></span></p>
+  </section>
+
+  <section id="app">
+    <div class="duas">
+      <div>
+        <p class="estado" data-en="In preparation">Em preparação</p>
+        <h2 data-en="From inside Vrumbi to an app of its own">De dentro do Vrumbi para um aplicativo só dele</h2>
+        <p data-en="These screens are real and already work inside Vrumbi, our GPS. Vrumbi Clima brings the same weather, with this same interface, to a separate app, for people who only want to know the weather.">Estas telas são reais e já funcionam dentro do Vrumbi, o nosso GPS. O Vrumbi Clima leva o mesmo clima, com esta mesma interface, para um aplicativo separado, para quem só quer saber do tempo.</p>
+        <div class="acoes"><a class="botao" href="https://ramosbiro.github.io/vrumbi/" data-en="See it in Vrumbi today">Ver no Vrumbi hoje</a><a class="botao sutil" href="https://github.com/ramosbiro/vrumbi-clima" data-en="Follow the project">Acompanhar o projeto</a></div>
+      </div>
+      <div class="fones"><img src="img/agora.webp" width="540" height="1145" alt="Tela do clima agora, com temperatura, umidade, vento e chuva"><img src="img/lua.webp" width="540" height="1145" alt="Fases da Lua com iluminação e próximas datas"></div>
+    </div>
+    <div class="telas" role="group" aria-label="Telas" tabindex="0">
+      <figure><img src="img/horas.webp" width="540" height="1145" loading="lazy" alt="Previsão de hora em hora com chuva, umidade, vento e pressão"><figcaption data-en="Hour by hour">Hora a hora</figcaption></figure>
+      <figure><img src="img/dias10.webp" width="540" height="1145" loading="lazy" alt="Previsão dos próximos 10 dias"><figcaption data-en="10 days">10 dias</figcaption></figure>
+      <figure><img src="img/chuva.webp" width="540" height="1145" loading="lazy" alt="Chuva caindo no céu do mapa 3D"><figcaption data-en="Rain in the map's sky">Chuva no céu do mapa</figcaption></figure>
+    </div>
+    <dl class="itens">
+      <div><dt data-en="Several models, one number">Vários modelos, um número</dt><dd data-en="The temperature is the average of 6 weather models, checked every day against real airport readings.">A temperatura é a média de 6 modelos, conferida todo dia com a medição real de aeroportos.</dd></div>
+      <div><dt data-en="Radar and the next 2 hours">Radar e as próximas 2 horas</dt><dd data-en="See where the rain is and whether it will reach you.">Veja onde a chuva está e se ela vai chegar até você.</dd></div>
+      <div><dt data-en="Official warnings">Avisos oficiais</dt><dd data-en="Storm, flood and heat alerts from the agencies that issue them, such as INMET and Cemaden.">Alertas de tempestade, enchente e calor de quem os emite, como INMET e Cemaden.</dd></div>
+      <div><dt data-en="A sky like the one outside">O céu como está lá fora</dt><dd data-en="Rain, snow, fog and lightning drop by drop, never repeating.">Chuva, neve, névoa e raio desenhados gota a gota, sem repetir.</dd></div>
+      <div><dt data-en="On your home screen">Na tela inicial</dt><dd data-en="Widgets to look at without opening anything.">Widgets para olhar sem abrir nada.</dd></div>
+      <div><dt data-en="Sun and moon">Sol e lua</dt><dd data-en="Sunrise, sunset and moon phase for your place.">Nascer, pôr do sol e fase da lua no seu lugar.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><span>© 2026 Leandro Ramos</span><a href="https://ramosbiro.github.io/vrumbi/">Vrumbi</a><a href="https://ramosbiro.github.io/vrumbi-treino/">Vrumbi Treino</a><a href="https://ramosbiro.github.io/wakedrim/">Wakedrim</a><a href="https://github.com/ramosbiro">GitHub</a></footer>
+<script src="clima.js"></script>
+</body>
+</html>
