@@ -1,0 +1,27 @@
+{
+  "nome": "Vrumbi Clima",
+  "versao": "0.1.0",
+  "codigo": 2,
+  "data": "16/12/2026",
+  "tamanho": 10113179,
+  "sha256": "802a521f30757f6f85306146797ca4983a0b62eaf05fa559a823bd5ccfd4ee81",
+  "apk": "https://github.com/ramosbiro/vrumbi-clima/releases/download/v0.1.0/VrumbiClima-0.1.0.apk",
+  "notas": [
+    "Primeira versão: o clima do Vrumbi num aplicativo só dele, com agora, hora a hora, 10 dias, fases da Lua, radar de chuva, alertas oficiais e widgets."
+  ],
+  "versoes": [
+    {
+      "versao": "0.1.0",
+      "data": "16/12/2026",
+      "itens": [
+        "Primeira versão: o clima do Vrumbi num aplicativo só dele, com agora, hora a hora, 10 dias, fases da Lua, radar de chuva, alertas oficiais e widgets."
+      ],
+      "en": [
+        "First version: the Vrumbi weather in an app of its own, with now, hour by hour, 10 days, Moon phases, rain radar, official alerts and widgets."
+      ],
+      "es": [
+        "Primera versión: el clima de Vrumbi en una app propia, con ahora, hora a hora, 10 días, fases de la Luna, radar de lluvia, alertas oficiales y widgets."
+      ]
+    }
+  ]
+}
