@@ -1,15 +1,28 @@
 {
   "nome": "Vrumbi Clima",
-  "versao": "0.1.0",
-  "codigo": 2,
-  "data": "16/12/2026",
-  "tamanho": 10113179,
-  "sha256": "802a521f30757f6f85306146797ca4983a0b62eaf05fa559a823bd5ccfd4ee81",
-  "apk": "https://github.com/ramosbiro/vrumbi-clima/releases/download/v0.1.0/VrumbiClima-0.1.0.apk",
+  "versao": "0.1.1",
+  "codigo": 3,
+  "data": "18/12/2026",
+  "tamanho": 10120775,
+  "sha256": "2f84fbe49906f7353464f918f04199c6e64ef6f226adbeacf570b379e2c9880f",
+  "apk": "https://github.com/ramosbiro/vrumbi-clima/releases/download/v0.1.1/VrumbiClima-0.1.1.apk",
   "notas": [
-    "Primeira versão: o clima do Vrumbi num aplicativo só dele, com agora, hora a hora, 10 dias, fases da Lua, radar de chuva, alertas oficiais e widgets."
+    "Widget de clima e relógio: escolha o aplicativo que abre ao tocar na hora, na data e no resto do widget. Com o Wakedrim instalado, a hora já abre ele direto, sem o Android perguntar."
   ],
   "versoes": [
+    {
+      "versao": "0.1.1",
+      "data": "18/12/2026",
+      "itens": [
+        "Widget de clima e relógio: escolha o aplicativo que abre ao tocar na hora, na data e no resto do widget. Com o Wakedrim instalado, a hora já abre ele direto, sem o Android perguntar."
+      ],
+      "en": [
+        "Weather and clock widget: choose the app that opens when you tap the time, the date and the rest of the widget. With Wakedrim installed, the time opens it straight away, without Android asking."
+      ],
+      "es": [
+        "Widget de clima y reloj: elige la app que se abre al tocar la hora, la fecha y el resto del widget. Con Wakedrim instalado, la hora lo abre directo, sin que Android pregunte."
+      ]
+    },
     {
       "versao": "0.1.0",
       "data": "16/12/2026",
