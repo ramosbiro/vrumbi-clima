@@ -29,6 +29,9 @@ Architecture, decisions, numbers and limits: **[TECHNOLOGY.md](TECHNOLOGY.md)**
 
 The landscape on the [website](https://ramosbiro.github.io/vrumbi-clima/?lang=en) is the real forecast for the next 24 hours. Data from [MET Norway](https://www.met.no/) (CC BY 4.0).
 
+## Support
+This project is made by one person, in free time, and it is free, with no ads and no accounts. If it was useful to you, your support, of any amount, helps the work to go on. **[Support](https://ramosbiro.github.io/apoio/?lang=en)** (Pix, for Brazilian banks). A star or a report also helps.
+
 ---
 By [Leandro Ramos](https://github.com/ramosbiro) · [LinkedIn](https://www.linkedin.com/in/ramosbiro)
 

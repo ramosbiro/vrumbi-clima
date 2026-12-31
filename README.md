@@ -43,6 +43,9 @@ Arquitetura, decisões, números e limites: **[TECNOLOGIA.md](TECNOLOGIA.md)**
 ## O site
 A paisagem da [página](https://ramosbiro.github.io/vrumbi-clima/) é a previsão real das próximas 24 horas: a altura da montanha é a temperatura, o céu acompanha a hora e chove onde vai chover. Dados do [MET Norway](https://www.met.no/) (CC BY 4.0).
 
+## Apoie
+Este projeto é feito por uma pessoa só, nas horas livres, e é gratuito, sem anúncios e sem cadastro. Se ele foi útil para você, o seu apoio, de qualquer valor, ajuda a dar continuidade ao trabalho. **[Apoiar por Pix](https://ramosbiro.github.io/apoio/?lang=pt)**
+
 ---
 Feito por [Leandro Ramos](https://github.com/ramosbiro) · [LinkedIn](https://www.linkedin.com/in/ramosbiro)
 
