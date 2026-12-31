@@ -15,8 +15,17 @@ Vrumbi Clima is the weather from [Vrumbi](https://ramosbiro.github.io/vrumbi/?la
 | 🌧️ **Radar** | Where the rain is, and the next 2 hours |
 | ⚠️ **Official warnings** | INMET, Cemaden and other agencies |
 | 📅 **Forecast** | Hour by hour and 10 days |
-| 🌙 **Sun and Moon** | Sunrise, sunset and Moon phases, calculated on the device |
+| 🌙 **Sun and Moon** | Sunrise and sunset, and Moon phases calculated on the device |
 | 📱 **Widgets** | On the home screen |
+
+## Technology
+JavaScript and Capacitor on the screen, Java in the widgets and warnings, MapLibre GL in the radar and a server on Cloudflare Workers for the official warnings.
+
+The app is a separate build of the Vrumbi source: the screen, the rules and the native classes are the same. The forecast goes through its own rules, which join the average of 6 models with what the airport, the radar and the rain gauges measured. The rules exist in JavaScript and in Java, checked by the same test, so that the widget and the app show the same weather.
+
+Architecture, decisions, numbers and limits: **[TECHNOLOGY.md](TECHNOLOGY.md)**
+
+## The website
 
 The landscape on the [website](https://ramosbiro.github.io/vrumbi-clima/?lang=en) is the real forecast for the next 24 hours. Data from [MET Norway](https://www.met.no/) (CC BY 4.0).
 

@@ -23,7 +23,7 @@ O Vrumbi Clima é o clima do [Vrumbi](https://ramosbiro.github.io/vrumbi/) num a
 | 🌧️ **Radar** | Onde está a chuva e as próximas 2 horas |
 | ⚠️ **Avisos oficiais** | INMET, Cemaden e outras agências |
 | 📅 **Previsão** | Hora a hora e 10 dias |
-| 🌙 **Sol e Lua** | Nascer, pôr do sol e fases da Lua, calculados no aparelho |
+| 🌙 **Sol e Lua** | Nascer e pôr do sol, e as fases da Lua calculadas no aparelho |
 | 📱 **Widgets** | Clima, e clima com relógio, na tela inicial |
 | 🔔 **Avisos** | Chuva chegando, alertas graves e resumo da manhã, com o app fechado |
 
@@ -33,8 +33,12 @@ Sem anúncios, sem cadastro e sem coleta. A posição do celular fica no aparelh
 ## Fontes
 Previsão: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Radar: [RainViewer](https://www.rainviewer.com/). Mapa: OpenFreeMap, © OpenMapTiles, © OpenStreetMap. Alertas: INMET, Cemaden e agências de outros países.
 
-## Feito com
-JavaScript, Capacitor e Java, com widgets e avisos nativos do Android.
+## Tecnologia
+JavaScript e Capacitor na tela, Java nos widgets e avisos, MapLibre GL no radar e um servidor em Cloudflare Workers para os alertas oficiais.
+
+O aplicativo é uma compilação separada do código do Vrumbi: a tela, as regras e as classes nativas são as mesmas. A previsão passa por regras próprias, que juntam a média de 6 modelos com o que o aeroporto, o radar e os pluviômetros mediram. As regras existem em JavaScript e em Java, conferidas pelo mesmo teste, para o widget e o aplicativo mostrarem o mesmo tempo.
+
+Arquitetura, decisões, números e limites: **[TECNOLOGIA.md](TECNOLOGIA.md)**
 
 ## O site
 A paisagem da [página](https://ramosbiro.github.io/vrumbi-clima/) é a previsão real das próximas 24 horas: a altura da montanha é a temperatura, o céu acompanha a hora e chove onde vai chover. Dados do [MET Norway](https://www.met.no/) (CC BY 4.0).
