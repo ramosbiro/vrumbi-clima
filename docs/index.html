@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>/* a file that did not arrive is asked for again, and the page never stays bare */addEventListener('error',e=>{const t=e.target,u=t&&(t.href||t.src);if(!u||!/^(LINK|SCRIPT)$/.test(t.tagName))return;if(t.tagName==='LINK'){if(t.rel!=='stylesheet')return;const n=+(t.dataset.n||0)+1;if(n<5)setTimeout(()=>{const l=t.cloneNode();l.dataset.n=n;l.href=u.replace(/[?&]again=\d+/,'')+(u.replace(/[?&]again=\d+/,'').includes('?')?'&':'?')+'again='+n;t.replaceWith(l)},500*n)}else{try{const k='again'+location.pathname,n=+(sessionStorage[k]||0);if(n<2){sessionStorage[k]=n+1;setTimeout(()=>location.reload(),900*(n+1))}}catch{}}},true)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vrumbi Clima: a previsão que você enxerga</title>
 <meta name="description" content="Aplicativo de clima para Android: média de vários modelos, radar de chuva, avisos oficiais e widgets. Veja aqui a previsão real das próximas 24 horas desenhada como paisagem.">
@@ -13,7 +14,7 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/idiomas/vida.css?v=2">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=9c250250">
 </head>
 <body>
 <header><a class="marca" href="#inicio"><img src="icone.svg" width="38" height="38" alt=""><span>Vrumbi Clima</span></a><nav><button class="idioma" type="button">EN</button><a class="botao" href="https://github.com/ramosbiro/vrumbi-clima/releases/latest" data-en="Download">Baixar</a><a class="help" href="https://ramosbiro.github.io/apoio/"><svg class="heart" width="20" height="18" viewBox="0 0 200 184" aria-hidden="true"><path d="M100 176C40 136 8 104 8 62C8 32 30 12 56 12C76 12 92 22 100 40C108 22 124 12 144 12C170 12 192 32 192 62C192 104 160 136 100 176Z"/></svg><span data-en="Support">Apoiar</span></a></nav></header>
@@ -70,6 +71,6 @@
 </div></section>
 </main>
 <footer><span>© 2026 Leandro Ramos</span><a href="https://ramosbiro.github.io/vrumbi/">Vrumbi</a><a href="https://ramosbiro.github.io/vrumbi-treino/">Vrumbi Treino</a><a href="https://ramosbiro.github.io/wakedrim/">Wakedrim</a><a href="https://github.com/ramosbiro">GitHub</a></footer>
-<script src="clima.js"></script>
+<script src="clima.js?v=a93efc59"></script>
 </body>
 </html>
