@@ -3,10 +3,12 @@ const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [..
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, raiz = document.documentElement;
 const CIDADES = [['São Paulo', 'São Paulo', -23.55, -46.63, 'America/Sao_Paulo'], ['Brasília', 'Brasília', -15.79, -47.88, 'America/Sao_Paulo'], ['Manaus', 'Manaus', -3.12, -60.02, 'America/Manaus'], ['Porto Alegre', 'Porto Alegre', -30.03, -51.23, 'America/Sao_Paulo'], ['Salvador', 'Salvador', -12.97, -38.5, 'America/Bahia'], ['Lisboa', 'Lisbon', 38.72, -9.14, 'Europe/Lisbon'], ['Nova York', 'New York', 40.71, -74.01, 'America/New_York'], ['Tóquio', 'Tokyo', 35.68, 139.69, 'Asia/Tokyo'], ['Oslo', 'Oslo', 59.91, 10.75, 'Europe/Oslo']];
 let lg = new URLSearchParams(location.search).get('lang') || localStorage.getItem('idioma') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
-const T = (pt, en) => (lg === 'pt' ? pt : en);
+let dizer = (t) => t, lingua = lg === 'pt' ? 'pt' : 'en'; // o texto no idioma escolhido, a partir do inglês
+const LOCAL = () => ({ pt: 'pt-BR', en: 'en-US', zh: 'zh-CN', ar: 'ar-u-nu-latn' }[lingua] || lingua);
+const T = (pt, en) => (lg === 'pt' ? pt : dizer(en));
 const NOMES = { clearsky: ['Céu limpo', 'Clear sky'], fair: ['Poucas nuvens', 'Fair'], partlycloudy: ['Parcialmente nublado', 'Partly cloudy'], cloudy: ['Nublado', 'Cloudy'], fog: ['Névoa', 'Fog'] };
 const tipo = (s) => { const b = s.split('_')[0], raio = b.includes('thunder'); return { b, raio, chuva: b.includes('rain') ? (b.includes('heavy') ? 3 : b.includes('light') ? 1 : 2) : 0, neve: /snow|sleet/.test(b), fechado: !['clearsky', 'fair', 'partlycloudy'].includes(b), nuvens: { clearsky: 0, fair: 0.35, partlycloudy: 0.65 }[b] ?? 1 }; };
-const nome = (s) => { const t = tipo(s); if (t.raio) return T('Tempestade', 'Thunderstorm'); if (t.neve) return T('Neve', 'Snow'); if (t.chuva) return [T('Chuva fraca', 'Light rain'), T('Chuva', 'Rain'), T('Chuva forte', 'Heavy rain')][t.chuva - 1]; return NOMES[t.b]?.[lg === 'pt' ? 0 : 1] || ''; };
+const nome = (s) => { const t = tipo(s); if (t.raio) return T('Tempestade', 'Thunderstorm'); if (t.neve) return T('Neve', 'Snow'); if (t.chuva) return [T('Chuva fraca', 'Light rain'), T('Chuva', 'Rain'), T('Chuva forte', 'Heavy rain')][t.chuva - 1]; return NOMES[t.b] ? T(...NOMES[t.b]) : ''; };
 
 let cidade = 0, prev = null, antes = null, muda = 1, pos = 0, alvo = 0, guardadas = {};
 const horaDe = (s, z) => { const p = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: z }).format(s * 1000).split(':'); return +p[0] % 24 + p[1] / 60; };
@@ -26,7 +28,7 @@ async function buscar(i) {
     } catch (e) { if (cidade === i) { $('#como').textContent = T('Sem previsão agora. Tente outra cidade.', 'No forecast right now. Try another city.'); } }
 }
 
-const tela = $('#paisagem'), cx = tela.getContext('2d'); let W, H, dpr;
+const idioma = $('.idioma'), tela = $('#paisagem'), cx = tela.getContext('2d'); let W, H, dpr;
 const mola = (a, b, x) => a + (b - a) * x, prende = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 // cor do céu por hora local: alto e baixo
 const CEU = [[0, '07112a', '1c2f57'], [4.6, '0b1836', '2b3d68'], [5.8, '35507f', 'f0a474'], [7, '4d8fc9', 'f6d9ae'], [9, '2f86cf', 'b5dcf2'], [15.5, '2a7fca', 'c3e3f3'], [17.4, '4a7fb8', 'f7c98a'], [18.6, '4a4a86', 'ee8058'], [19.8, '14224a', '46507c'], [24, '07112a', '1c2f57']].map(([h, a, b]) => [h, ...[a, b].map((c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)))]);
@@ -69,14 +71,14 @@ function pintar(t) {
     cx.globalAlpha = 1;
     // horas escritas no pé do morro e o marco da hora escolhida
     cx.font = `600 ${W > 820 ? 15 : 13}px Schibsted, sans-serif`; cx.textAlign = 'center'; const passo = W > 820 ? 3 : 6;
-    for (let i = passo; i < 23; i += passo) { const x = (i / 23) * W, y = base - altura(i) * alto; cx.fillStyle = 'rgb(255 255 255/.95)'; cx.fillText(`${Math.round(prev.h[i].g)}°`, x, y + 28); cx.fillStyle = 'rgb(255 255 255/.72)'; cx.fillText(T(`${String(Math.floor(prev.h[i].l)).padStart(2, '0')}h`, new Date(2020, 0, 1, Math.floor(prev.h[i].l)).toLocaleTimeString('en-US', { hour: 'numeric' })), x, y + 48); }
+    for (let i = passo; i < 23; i += passo) { const x = (i / 23) * W, y = base - altura(i) * alto; cx.fillStyle = 'rgb(255 255 255/.95)'; cx.fillText(`${Math.round(prev.h[i].g)}°`, x, y + 28); cx.fillStyle = 'rgb(255 255 255/.72)'; cx.fillText(T(`${String(Math.floor(prev.h[i].l)).padStart(2, '0')}h`, new Date(2020, 0, 1, Math.floor(prev.h[i].l)).toLocaleTimeString(LOCAL(), { hour: 'numeric' })), x, y + 48); }
     const x = (pos / 23) * W, y = base - altura(pos) * alto; cx.strokeStyle = 'rgb(255 255 255/.7)'; cx.lineWidth = 2; cx.setLineDash([2, 7]); cx.beginPath(); cx.moveTo(x, y - 14); cx.lineTo(x, y - H * 0.18); cx.stroke(); cx.setLineDash([]); cx.fillStyle = '#ffc93c'; cx.beginPath(); cx.arc(x, y, 9, 0, 7); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.stroke();
 }
 function ler() {
     if (!prev) return;
     const h = prev.h[prende(Math.round(pos), 0, prev.h.length - 1)], q = new Date(h.t * 1000);
     $('#graus').textContent = `${Math.round(h.g)}°`; $('#como').textContent = nome(h.s);
-    $('#quando').textContent = Math.round(pos) === 0 ? T('Agora', 'Now') : new Intl.DateTimeFormat(lg === 'pt' ? 'pt-BR' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: prev.z }).format(q);
+    $('#quando').textContent = Math.round(pos) === 0 ? T('Agora', 'Now') : new Intl.DateTimeFormat(LOCAL(), { hour: 'numeric', minute: '2-digit', timeZone: prev.z }).format(q);
     $('#hora').setAttribute('aria-valuetext', `${$('#quando').textContent}, ${$('#graus').textContent}, ${$('#como').textContent}`);
 }
 const ICONE = (s) => { const t = tipo(s), so = t.b === 'clearsky'; return `<svg viewBox="0 0 40 40" aria-hidden="true">${t.fechado ? '' : `<circle cx="${so ? 20 : 26}" cy="${so ? 20 : 14}" r="${so ? 9 : 7}" fill="#f0b429"/>`}${so ? '' : `<path d="M11 ${t.chuva || t.neve ? 25 : 30}h18a6 6 0 0 0 0-12 9 9 0 0 0-17-1 6.500 6.500 0 0 0-1 13z" fill="${t.fechado ? '#7d94a8' : '#a9bccb'}"/>`}${t.neve ? '<g fill="#3d8fd4"><circle cx="14" cy="32" r="2"/><circle cx="21" cy="35" r="2"/><circle cx="28" cy="32" r="2"/></g>' : t.chuva ? `<g stroke="#2f7fd1" stroke-width="2.600" stroke-linecap="round">${[13, 20, 27].slice(0, t.chuva).map((x) => `<path d="M${x} 30l-2 6"/>`).join('')}</g>` : ''}${t.raio ? '<path d="M24 26l-5 7h4l-2 6 7-8h-4l2-5z" fill="#f0b429"/>' : ''}</svg>`; };
@@ -85,9 +87,9 @@ function faixas() {
     for (const h of prev.todas) { const d = f.format(h[0] * 1000); if (!dias.has(d)) dias.set(d, []); dias.get(d).push(h); }
     const L = [...dias.values()].filter((d) => d.reduce((a, h) => a + h[4], 0) >= 12).slice(0, 8).map((d) => { const g = d.map((h) => h[1]), claro = d.filter((h) => { const l = horaDe(h[0], prev.z); return l >= 7 && l <= 19; }), peso = {}; for (const h of claro.length ? claro : d) { const b = h[2].split('_')[0]; peso[b] = (peso[b] || 0) + h[4] * (tipo(b).chuva || tipo(b).neve ? 1.6 : 1); } return { t: d[0][0], mi: Math.min(...g), ma: Math.max(...g), s: Object.entries(peso).sort((a, b) => b[1] - a[1])[0][0] }; });
     const mi = Math.min(...L.map((d) => d.mi)), ma = Math.max(...L.map((d) => d.ma)), hoje = f.format(Date.now());
-    $('.faixas').innerHTML = L.map((d) => `<li><b>${f.format(d.t * 1000) === hoje ? T('Hoje', 'Today') : new Intl.DateTimeFormat(lg === 'pt' ? 'pt-BR' : 'en-US', { weekday: innerWidth > 820 ? 'long' : 'short', timeZone: prev.z }).format(d.t * 1000).replace('-feira', '')}</b>${ICONE(d.s)}<span>${Math.round(d.mi)}°</span><i style="--e:${((d.mi - mi) / (ma - mi)) * 100}%;--d:${((ma - d.ma) / (ma - mi)) * 100}%"></i><span>${Math.round(d.ma)}°</span></li>`).join('');
-    $('#nomeCidade').textContent = CIDADES[cidade][lg === 'pt' ? 0 : 1];
-    $('#atualizada').textContent = T('Atualizada ', 'Updated ') + new Date(prev.em * 1000).toLocaleString(lg === 'pt' ? 'pt-BR' : 'en-US', { dateStyle: 'short', timeStyle: 'short' }) + '.';
+    $('.faixas').innerHTML = L.map((d) => `<li><b>${f.format(d.t * 1000) === hoje ? T('Hoje', 'Today') : new Intl.DateTimeFormat(LOCAL(), { weekday: innerWidth > 820 ? 'long' : 'short', timeZone: prev.z }).format(d.t * 1000).replace('-feira', '')}</b>${ICONE(d.s)}<span>${Math.round(d.mi)}°</span><i style="--e:${((d.mi - mi) / (ma - mi)) * 100}%;--d:${((ma - d.ma) / (ma - mi)) * 100}%"></i><span>${Math.round(d.ma)}°</span></li>`).join('');
+    $('#nomeCidade').textContent = T(...CIDADES[cidade]);
+    $('#atualizada').textContent = T('Atualizada ', 'Updated ') + new Date(prev.em * 1000).toLocaleString(LOCAL(), { dateStyle: 'short', timeStyle: 'short' }) + '.';
 }
 // passeio automático pelas horas até a pessoa assumir
 let mao = false; const barra = $('#hora');
@@ -110,10 +112,13 @@ function medir() { W = tela.clientWidth; H = tela.clientHeight; dpr = Math.min(d
 function traduzir() {
     raiz.lang = lg === 'pt' ? 'pt-BR' : 'en';
     $$('[data-en]').forEach((e) => { e.dataset.pt ??= e.textContent; e.textContent = lg === 'pt' ? e.dataset.pt : e.dataset.en; });
-    $('.idioma').textContent = lg === 'pt' ? 'EN' : 'PT'; $('.idioma').setAttribute('aria-label', lg === 'pt' ? 'English' : 'Português');
-    $('.cidades').innerHTML = CIDADES.map((c, i) => `<button type="button" aria-pressed="${i === cidade}">${c[lg === 'pt' ? 0 : 1]}</button>`).join(''); $$('.cidades button').forEach((b, i) => b.addEventListener('click', () => buscar(i)));
+    document.title = T('Vrumbi Clima: a previsão que você enxerga', 'Vrumbi Clima: the forecast you can see');
+    idioma.textContent = lg === 'pt' ? 'EN' : 'PT'; idioma.setAttribute('aria-label', lg === 'pt' ? 'English' : 'Português');
+    $('.cidades').innerHTML = CIDADES.map((c, i) => `<button type="button" aria-pressed="${i === cidade}">${T(...c)}</button>`).join(''); $$('.cidades button').forEach((b, i) => b.addEventListener('click', () => buscar(i)));
     if (prev) { ler(); faixas(); }
 }
-$('.idioma').addEventListener('click', () => { lg = lg === 'pt' ? 'en' : 'pt'; localStorage.setItem('idioma', lg); traduzir(); });
+idioma.addEventListener('click', () => { lg = lg === 'pt' ? 'en' : 'pt'; localStorage.setItem('idioma', lg); traduzir(); });
 addEventListener('resize', () => { medir(); if (prev) faixas(); });
 medir(); traduzir(); buscar(0); requestAnimationFrame(laco);
+// os outros idiomas, com as bandeiras, e o movimento; sem eles o botão acima continua valendo
+import('/idiomas/vida.js?v=2').then((m) => m.page(idioma, new URL('textos.js?v=1', document.baseURI).href, (k, diz) => { lingua = k; lg = k === 'pt' ? 'pt' : 'en'; dizer = diz; traduzir(); }, { cards: '.duas > div:first-child, .telas figure, .itens > div, .gift', texts: 'h2, dt, dd, p:not(:has(a, button)), figcaption' })).catch(() => {});
