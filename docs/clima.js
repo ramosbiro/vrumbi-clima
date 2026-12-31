@@ -121,4 +121,4 @@ idioma.addEventListener('click', () => { lg = lg === 'pt' ? 'en' : 'pt'; localSt
 addEventListener('resize', () => { medir(); if (prev) faixas(); });
 medir(); traduzir(); buscar(0); requestAnimationFrame(laco);
 // os outros idiomas, com as bandeiras, e o movimento; sem eles o botão acima continua valendo
-import('/idiomas/vida.js?v=2').then((m) => m.page(idioma, new URL('textos.js?v=1', document.baseURI).href, (k, diz) => { lingua = k; lg = k === 'pt' ? 'pt' : 'en'; dizer = diz; traduzir(); }, { cards: '.duas > div:first-child, .telas figure, .itens > div, .gift', texts: 'h2, dt, dd, p:not(:has(a, button)), figcaption' })).catch(() => {});
+import('/idiomas/vida.js?v=2').then((m) => m.page(idioma, new URL('textos.js?v=2', document.baseURI).href, (k, diz) => { lingua = k; lg = k === 'pt' ? 'pt' : 'en'; dizer = diz; traduzir(); }, { cards: '.duas > div:first-child, .telas figure, .itens > div, .gift', texts: 'h2, dt, dd, p:not(:has(a, button)), figcaption' })).catch(() => {});

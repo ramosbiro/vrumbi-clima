@@ -53,7 +53,7 @@ const EN = [
 "Oslo",
 "Support",
 "Support what you use",
-"I develop them alone, in my free time. They are free, with no ads and no accounts, because a good tool should reach those who need it.",
+"Independent projects, developed in free time. They are free, with no ads and no accounts, because a good tool should reach those who need it.",
 "If one of them made your day easier, your support helps to keep them all.",
 "I want to support"]
 const T = {
@@ -111,7 +111,7 @@ es: [
 "Oslo",
 "Apoyar",
 "Apoya lo que usas",
-"Los desarrollo solo, en mi tiempo libre. Son gratuitos, sin anuncios y sin registro, porque una buena herramienta debe llegar a quien la necesita.",
+"Proyectos independientes, desarrollados en el tiempo libre. Son gratuitos, sin anuncios y sin registro, porque una buena herramienta debe llegar a quien la necesita.",
 "Si alguno te facilitó el día, tu apoyo ayuda a mantenerlos todos.",
 "Quiero apoyar"],
 fr: [
@@ -168,7 +168,7 @@ fr: [
 "Oslo",
 "Soutenir",
 "Soutenez ce que vous utilisez",
-"Je les développe seul, sur mon temps libre. Ils sont gratuits, sans publicité et sans compte, car un bon outil doit arriver à ceux qui en ont besoin.",
+"Des projets indépendants, développés sur du temps libre. Ils sont gratuits, sans publicité et sans compte, car un bon outil doit arriver à ceux qui en ont besoin.",
 "Si l’un d’eux a simplifié votre journée, votre soutien aide à tous les maintenir.",
 "Je veux soutenir"],
 de: [
@@ -225,7 +225,7 @@ de: [
 "Oslo",
 "Unterstützen",
 "Unterstützen Sie, was Sie nutzen",
-"Ich entwickle sie allein, in meiner Freizeit. Sie sind kostenlos, ohne Werbung und ohne Konto, denn ein gutes Werkzeug soll alle erreichen, die es brauchen.",
+"Unabhängige Projekte, in der Freizeit entwickelt. Sie sind kostenlos, ohne Werbung und ohne Konto, denn ein gutes Werkzeug soll alle erreichen, die es brauchen.",
 "Wenn eines davon Ihren Tag erleichtert hat, hilft Ihre Unterstützung, alle zu erhalten.",
 "Ich möchte unterstützen"],
 it: [
@@ -282,7 +282,7 @@ it: [
 "Oslo",
 "Sostieni",
 "Sostieni ciò che usi",
-"Li sviluppo da solo, nel tempo libero. Sono gratuiti, senza pubblicità e senza account, perché un buono strumento deve arrivare a chi ne ha bisogno.",
+"Progetti indipendenti, sviluppati nel tempo libero. Sono gratuiti, senza pubblicità e senza account, perché un buono strumento deve arrivare a chi ne ha bisogno.",
 "Se uno di questi ti ha semplificato la giornata, il tuo sostegno aiuta a mantenerli tutti.",
 "Voglio sostenere"],
 nl: [
@@ -339,7 +339,7 @@ nl: [
 "Oslo",
 "Steunen",
 "Steun wat je gebruikt",
-"Ik ontwikkel ze alleen, in mijn vrije tijd. Ze zijn gratis, zonder advertenties en zonder account, want goed gereedschap hoort terecht te komen bij wie het nodig heeft.",
+"Onafhankelijke projecten, ontwikkeld in de vrije tijd. Ze zijn gratis, zonder advertenties en zonder account, want goed gereedschap hoort terecht te komen bij wie het nodig heeft.",
 "Heeft een ervan je dag makkelijker gemaakt? Dan helpt jouw steun ze allemaal te onderhouden.",
 "Ik wil steunen"],
 pl: [
@@ -396,7 +396,7 @@ pl: [
 "Oslo",
 "Wesprzyj",
 "Wesprzyj to, czego używasz",
-"Tworzę je samodzielnie, w wolnym czasie. Są bezpłatne, bez reklam i bez kont, bo dobre narzędzie powinno trafić do tych, którzy go potrzebują.",
+"Niezależne projekty, tworzone w wolnym czasie. Są bezpłatne, bez reklam i bez kont, bo dobre narzędzie powinno trafić do tych, którzy go potrzebują.",
 "Jeśli któryś z nich ułatwił Ci dzień, Twoje wsparcie pomaga utrzymać wszystkie.",
 "Chcę wesprzeć"],
 tr: [
@@ -453,7 +453,7 @@ tr: [
 "Oslo",
 "Destekle",
 "Kullandığınızı destekleyin",
-"Onları boş zamanlarımda tek başıma geliştiriyorum. Ücretsiz, reklamsız ve hesapsızlar; çünkü iyi bir araç ona ihtiyaç duyana ulaşmalı.",
+"Boş zamanlarda geliştirilen bağımsız projeler. Ücretsiz, reklamsız ve hesapsızlar; çünkü iyi bir araç ona ihtiyaç duyana ulaşmalı.",
 "Biri gününüzü kolaylaştırdıysa desteğiniz hepsinin sürmesine yardım eder.",
 "Desteklemek istiyorum"],
 id: [
@@ -510,7 +510,7 @@ id: [
 "Oslo",
 "Dukung",
 "Dukung yang Anda pakai",
-"Saya mengembangkannya sendiri, di waktu luang. Semuanya gratis, tanpa iklan dan tanpa akun, karena alat yang baik harus sampai kepada yang membutuhkan.",
+"Proyek independen, dikembangkan di waktu luang. Semuanya gratis, tanpa iklan dan tanpa akun, karena alat yang baik harus sampai kepada yang membutuhkan.",
 "Jika salah satunya memudahkan hari Anda, dukungan Anda membantu merawat semuanya.",
 "Saya ingin mendukung"],
 vi: [
@@ -567,7 +567,7 @@ vi: [
 "Oslo",
 "Ủng hộ",
 "Ủng hộ những gì bạn dùng",
-"Tôi tự phát triển chúng trong thời gian rảnh. Tất cả đều miễn phí, không quảng cáo, không cần tài khoản, vì một công cụ tốt nên đến với người cần nó.",
+"Các dự án độc lập, được phát triển trong thời gian rảnh. Tất cả đều miễn phí, không quảng cáo, không cần tài khoản, vì một công cụ tốt nên đến với người cần nó.",
 "Nếu một chương trình đã giúp ngày của bạn dễ dàng hơn, sự ủng hộ của bạn giúp duy trì tất cả.",
 "Tôi muốn ủng hộ"],
 ru: [
@@ -624,7 +624,7 @@ ru: [
 "Осло",
 "Поддержать",
 "Поддержите то, чем пользуетесь",
-"Я разрабатываю их в одиночку, в свободное время. Они бесплатны, без рекламы и регистрации, потому что хороший инструмент должен доходить до тех, кому он нужен.",
+"Независимые проекты, созданные в свободное время. Они бесплатны, без рекламы и регистрации, потому что хороший инструмент должен доходить до тех, кому он нужен.",
 "Если одна из них облегчила ваш день, ваша поддержка помогает сохранить их все.",
 "Хочу поддержать"],
 uk: [
@@ -681,7 +681,7 @@ uk: [
 "Осло",
 "Підтримати",
 "Підтримайте те, чим користуєтеся",
-"Я розробляю їх самотужки, у вільний час. Вони безкоштовні, без реклами й реєстрації, бо добрий інструмент має доходити до тих, кому він потрібен.",
+"Незалежні проєкти, створені у вільний час. Вони безкоштовні, без реклами й реєстрації, бо добрий інструмент має доходити до тих, кому він потрібен.",
 "Якщо одна з них полегшила ваш день, ваша підтримка допомагає зберегти їх усі.",
 "Хочу підтримати"],
 ar: [
@@ -738,7 +738,7 @@ ar: [
 "أوسلو",
 "ادعم",
 "ادعم ما تستخدمه",
-"أطوّرها وحدي في وقت فراغي. وهي مجانية، بلا إعلانات ولا حسابات، لأن الأداة الجيدة يجب أن تصل إلى من يحتاج إليها.",
+"مشاريع مستقلة، طُوّرت في أوقات الفراغ. وهي مجانية، بلا إعلانات ولا حسابات، لأن الأداة الجيدة يجب أن تصل إلى من يحتاج إليها.",
 "إذا سهّل أحدها يومك، فدعمك يساعد على استمرارها جميعًا.",
 "أريد أن أدعم"],
 hi: [
@@ -795,7 +795,7 @@ hi: [
 "ओस्लो",
 "समर्थन करें",
 "जो आप इस्तेमाल करते हैं, उसे सहयोग दें",
-"मैं इन्हें खाली समय में अकेले बनाता हूँ। ये मुफ़्त हैं, बिना विज्ञापन और बिना खाते के, क्योंकि अच्छा साधन ज़रूरतमंद तक पहुँचना चाहिए।",
+"स्वतंत्र प्रोजेक्ट, खाली समय में विकसित। ये मुफ़्त हैं, बिना विज्ञापन और बिना खाते के, क्योंकि अच्छा साधन ज़रूरतमंद तक पहुँचना चाहिए।",
 "अगर इनमें से किसी ने आपका दिन आसान किया, तो आपका सहयोग सभी को बनाए रखने में मदद करता है।",
 "सहयोग दें"],
 zh: [
@@ -852,7 +852,7 @@ zh: [
 "奥斯陆",
 "支持",
 "支持你正在使用的软件",
-"我利用业余时间独自开发它们。全部免费，没有广告，无需注册，因为好工具应该送到需要它的人手中。",
+"利用业余时间开发的独立项目。全部免费，没有广告，无需注册，因为好工具应该送到需要它的人手中。",
 "如果其中一个让你的一天更轻松，你的支持有助于维护所有程序。",
 "我要支持"],
 ja: [
@@ -909,7 +909,7 @@ ja: [
 "オスロ",
 "支援する",
 "使っているものを応援",
-"空いた時間に一人で開発しています。良い道具は必要な人に届くべきだと考え、無料で、広告も登録もありません。",
+"空いた時間に開発された、独立したプロジェクトです。良い道具は必要な人に届くべきだと考え、無料で、広告も登録もありません。",
 "どれかが一日を楽にしたなら、あなたの応援がすべての維持につながります。",
 "応援する"],
 ko: [
@@ -966,7 +966,7 @@ ko: [
 "오슬로",
 "후원하기",
 "사용하는 프로그램을 후원하세요",
-"여가 시간에 혼자 개발합니다. 좋은 도구는 필요한 사람에게 닿아야 하기에 무료이며 광고도 가입도 없습니다.",
+"여가 시간에 개발된 독립 프로젝트입니다. 좋은 도구는 필요한 사람에게 닿아야 하기에 무료이며 광고도 가입도 없습니다.",
 "그중 하나가 하루를 편하게 해 주었다면, 여러분의 후원이 모두를 유지하는 데 도움이 됩니다.",
 "후원하기"]}
 export default Object.fromEntries(Object.entries(T).map(([k, list]) => [k, Object.fromEntries(EN.map((e, i) => [e, list[i]]))]))
